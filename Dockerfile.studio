@@ -1,0 +1,24 @@
+FROM node:22-alpine AS builder
+RUN apk add --no-cache git python3 make g++
+WORKDIR /src
+RUN git clone https://github.com/visualbruno/3DGenStudio.git .
+RUN npm install && npm run build
+
+FROM node:22-alpine
+WORKDIR /src
+
+# 1. Copy the build output
+COPY --from=builder /src/dist ./dist
+
+# 2. Copy ALL project files (server.js, storage.js, package.json, etc.)
+# This ensures that all dependencies and imports exist.
+COPY --from=builder /src/package*.json ./
+COPY --from=builder /src/server.js ./
+COPY --from=builder /src/*.js ./
+# If there are subfolders with code, you might prefer: COPY --from=builder /src .
+
+# 3. Install only production dependencies
+RUN npm install --production
+
+EXPOSE 3001
+CMD ["/usr/local/bin/node", "/src/server.js"]

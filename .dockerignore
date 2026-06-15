@@ -1,0 +1,29 @@
+# Ignore the git history tracking
+.git
+.gitignore
+
+# Ignore heavy local dependencies (downloaded fresh inside the container instead)
+**/node_modules/
+**/modules/
+
+# Ignore local environment secrets
+.env
+.env.local
+*.pem
+
+# Ignore local build artifacts, logs, and databases
+dist/
+build/
+*.log
+*.db
+
+## ignore local tar files
+*.tar.gz
+*.tar
+
+## ignore scripts that are not needed for the container build
+scripts/test_endpoints.sh
+download_images.sh
+
+## ignore readme and documentation files
+README.md

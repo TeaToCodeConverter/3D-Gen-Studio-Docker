@@ -1,0 +1,31 @@
+# Use official AMD ROCm PyTorch image as the base
+FROM rocm/pytorch:rocm7.2.1_ubuntu24.04_py3.12_pytorch_release_2.9.1
+
+# Prevent interactive prompts during installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# Install remaining system dependencies required by ComfyUI nodes
+USER root
+RUN apt-get update && apt-get install -y \
+    git \
+    ffmpeg \
+    libgl1 \
+    libglx-mesa0 \
+    libglib2.0-0 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Clone the official ComfyUI repository
+RUN git clone https://github.com/comfyanonymous/ComfyUI.git .
+
+# Install ComfyUI dependencies 
+# Note: The base image already has the correct ROCm PyTorch version pre-installed.
+RUN pip3 install --no-cache-dir -r requirements.txt
+
+# Expose ComfyUI's default port
+EXPOSE 8188
+
+# Launch ComfyUI binding to all network interfaces
+CMD ["python3", "main.py", "--listen", "0.0.0.0"]

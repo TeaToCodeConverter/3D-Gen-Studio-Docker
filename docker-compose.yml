@@ -1,0 +1,31 @@
+services:
+  studio3d:
+    image: 3dstudio:prod  # Uses the production build from Bake
+    container_name: 3d-gen-studio
+    depends_on:
+      - comfyui
+    ports:
+      - "3000:3000"       # Core Application Port
+    environment:
+      - COMFYUI_API_URL=http://comfyui:8188
+      - DATA_DIR=/data
+    volumes:
+      - ./projects/3dgen_projects:/data
+    networks:
+      - studio-network
+
+  comfyui:
+    image: comfyui:latest # Removed build block; uses Bake's image
+    container_name: comfyui
+    ports:
+      - "8188:8188"
+    shm_size: "2gb"
+    volumes:
+      - ./comfyui_data/models:/app/models
+      - ./comfyui_data/output:/app/output
+    networks:
+      - studio-network
+
+networks:
+  studio-network:
+    driver: bridge

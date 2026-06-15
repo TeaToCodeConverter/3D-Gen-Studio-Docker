@@ -1,0 +1,15 @@
+## development modeservices:
+services:
+  studio3d:
+    image: 3dstudio:dev  # Swaps out production image for the dev image
+    ports:
+      - "3001:3001"       # Extra Dev/Debug API port
+      - "5173:5173"       # Vite Dev Web Server Port (npm run dev)
+    # environment:
+    #   - HOST=0.0.0.0         # Forces Vite to bind to all interfaces
+    #   - BACKEND_HOST=0.0.0.0 # Just in case the Node backend needs it too
+    command: npx concurrently "npm run dev:server" "npm run dev:client -- --host 0.0.0.0"
+  comfyui:
+    # Keeps everything from the base file but ensures it stays attached to the network
+    environment:
+      - NODE_ENV=development

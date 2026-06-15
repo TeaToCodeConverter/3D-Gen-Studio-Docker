@@ -1,0 +1,40 @@
+# ==========================================
+# 1. Directory Structure Preservations
+# ==========================================
+# Allow tracking of .gitkeep files so folder architecture remains intact
+!**/.gitkeep
+
+# ==========================================
+# 2. Heavy Application Dependencies
+# ==========================================
+**/node_modules/
+**/modules/
+
+# ==========================================
+# 3. Large Transferred Archives (Corrected Glob Syntax)
+# ==========================================
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.rar
+
+# ==========================================
+# 4. Local App State & Databases
+# ==========================================
+# Keeps your workspace projects and application DB out of the cloud
+*.db
+*.db-journal
+projects/3dgen_projects/
+comfyui_data/models/
+comfyui_data/output/
+
+# ==========================================
+# 5. Local Environment Configurations
+# ==========================================
+.env
+.env.local
+
+##6 local development overrides for docker-compose (if any) we actually need this for testing for now
+
+#docker-compose.override.yml
